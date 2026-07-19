@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: sample-fastapi
-          image: sample-fastapi:latest
+          image: localhost/smaple-fastapi-app:v1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000
