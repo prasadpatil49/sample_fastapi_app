@@ -1,0 +1,22 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: fastapi-gitops-local
+  namespace: argocd
+spec:
+  project: default
+  source:
+    # 1. Point to your public or private repository URL
+    repoURL: 'https://github.com/prasadpatil49/sample_fastapi_app.git'
+    targetRevision: HEAD
+    # 2. Path to the folder holding your deployment.yaml & service.yaml
+    path: k8s_manifest
+  destination:
+    server: 'https://kubernetes.default.svc' # Deploys directly into your Minikube cluster
+    namespace: default # The namespace where your FastAPI application will run
+  syncPolicy:
+    automated:
+      prune: true     # Automatically deletes cluster resources when removed from Git
+      selfHeal: true  # Automatically overwrites manual overrides inside the cluster
+    syncOptions:
+    - CreateNamespace=true # Tells ArgoCD to create the destination namespace if missing
