@@ -1,4 +1,6 @@
 from fastapi import FastAPI
+from datetime import datetime
+import socket
 
 app = FastAPI(title="Sample FastAPI App")
 
@@ -12,7 +14,13 @@ def root():
 def health():
     return {"status": "ok"}
 
+@app.get("/details")
+def details():
+    return {"name": "Sample FastAPI App", 
+    "version": "1.0.1", 
+    "current_time": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+    "hostname": socket.gethostname()}
 
 @app.get("/version")
 def version():
-    return {"version": "1.0.0"}
+    return {"version": "1.0.1"}
