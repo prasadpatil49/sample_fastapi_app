@@ -14,9 +14,11 @@ spec:
       labels:
         app: sample-fastapi
     spec:
+      imagePullSecrets:
+        - name: personal-repo
       containers:
         - name: sample-fastapi
-          image: localhost/smaple-fastapi-app:v1
+          image: docker.io/prasadpatil49/sample_fastapi:v1
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8000

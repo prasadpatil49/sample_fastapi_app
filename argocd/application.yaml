@@ -3,25 +3,19 @@ kind: Application
 metadata:
   name: fastapi-gitops-local
   namespace: argocd
-  annotations:
-    # Alias = image (must match a container image in the Deployment)
-    argocd-image-updater.argoproj.io/image-list: sample-fastapi=localhost/smaple-fastapi-app
-    # Watch semantic version changes when the same tag is overwritten
-    argocd-image-updater.argoproj.io/sample-fastapi.update-strategy: semver
-    # Update the live app (not Git). Use "git" if you prefer write-back to the repo
-    argocd-image-updater.argoproj.io/write-back-method: argocd
-  
+
 spec:
   project: default
   source:
-    # 1. Point to your public or private repository URL
-    repoURL: 'https://github.com/prasadpatil49/sample_fastapi_app.git'
+    # Git repo containing the Helm chart (not a Helm registry URL)
+    repoURL: https://github.com/prasadpatil49/sample_fastapi_app.git
     targetRevision: HEAD
-    # 2. Path to the folder holding your deployment.yaml & service.yaml
-    path: k8s_manifest
+    # Path to the chart directory (must contain Chart.yaml)
+    path: charts/sample-fast-test
+
   destination:
-    server: 'https://kubernetes.default.svc' # Deploys directly into your Minikube cluster
-    namespace: default # The namespace where your FastAPI application will run
+    server: https://kubernetes.default.svc # Deploys directly into your Minikube cluster
+    namespace: sample-apps # The namespace where your FastAPI application will run
   syncPolicy:
     automated:
       prune: true     # Automatically deletes cluster resources when removed from Git
