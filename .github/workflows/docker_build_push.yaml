@@ -25,5 +25,5 @@ jobs:
         with:
           push: true
           tags: ${{ vars.DOCKERHUB_USERNAME }}/sample_fastapi:${{ github.sha }}
-          file: ./Dockerfile
+          context: app
 
