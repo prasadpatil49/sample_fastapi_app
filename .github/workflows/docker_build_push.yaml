@@ -5,8 +5,7 @@ on:
     branches:
       - main
     paths:
-      - 'Dockerfile'
-      - 'src/**'
+      - 'app/**'
 
 jobs:
   docker:
