@@ -24,6 +24,6 @@ jobs:
         uses: docker/build-push-action@v7
         with:
           push: true
-          tags: ${{ vars.DOCKERHUB_USERNAME }}/sample_fastapi:${{ github.sha }}
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/sample_fastapi:${{ github.sha }}
           context: app
 
