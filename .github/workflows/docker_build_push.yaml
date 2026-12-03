@@ -44,9 +44,9 @@ jobs:
       # Other steps that change files in the repository go here
       - name: update yaml with latest version
         run: |
-          # yq -i 'image.tag="${{ env.SHORT_SHA }}"' sample_fastapi_app/charts/sample-fast-test/values.yaml
+          yq -i 'image.tag="${{ env.SHORT_SHA }}"' charts/sample-fast-test/values.yaml
           ls -l 
 
       # # Commit all changed files back to the repository
-      # - uses: stefanzweifel/git-auto-commit-action@v7
+      - uses: stefanzweifel/git-auto-commit-action@v7
 
