@@ -23,4 +23,4 @@ def details():
 
 @app.get("/version")
 def version():
-    return {"version": "1.0.12"}
+    return {"version": "1.0.13"}
