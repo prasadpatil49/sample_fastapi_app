@@ -1,0 +1,8 @@
+jobs:
+  test:
+    runs-on: arc-runner-set
+    steps:
+      - name: hostname
+        run: hostname
+      - name: Test
+        run: echo "Hello, world!"
