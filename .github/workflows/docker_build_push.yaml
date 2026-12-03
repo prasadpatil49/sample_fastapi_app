@@ -38,8 +38,11 @@ jobs:
     needs:
       - ci
     steps:
-      - uses: actions/checkout@v7
 
+      - name: short SHA
+        run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+      - uses: actions/checkout@v7
 
       # Other steps that change files in the repository go here
       - name: update yaml with latest version
